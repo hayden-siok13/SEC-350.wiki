@@ -32,4 +32,11 @@ Log01: This is the organization’s Rocky log server (in DMZ for now)
 # Lab Procedure
 
 ## Setting up Rw01
-- 
+- The first steps taken to set up Rw01 was to change the password for the champuser default account. This was changed by opening the terminal and using the command ``` passwd ```. 
+- The next step is to create a new sudo user. In this case the sudo user is for myself so I will name it after myself. This was done using the following commands:
+
+``` sudo adduser hayden ```
+
+``` sudo usermod -aG sudo hayden ```
+
+- Once the new sudo user was created I switched to that account using ``` su hayden ```. 
