@@ -32,7 +32,8 @@ Log01: This is the organization’s Rocky log server (in DMZ for now)
 # Lab Procedure
 
 ## Setting up Rw01
-- The first steps taken to set up Rw01 was to change the password for the champuser default account. This was changed by opening the terminal and using the command ``` passwd ```. 
+- The first step taken to set up Rw01 was to make sure that VM was on the right network in proxmox. 
+- The second step taken to set up Rw01 was to change the password for the champuser default account. This was changed by opening the terminal and using the command ``` passwd ```. 
 - The next step is to create a new sudo user. In this case the sudo user is for myself so I will name it after myself. This was done using the following commands:
 
 ``` sudo adduser hayden ```
@@ -40,3 +41,12 @@ Log01: This is the organization’s Rocky log server (in DMZ for now)
 ``` sudo usermod -aG sudo hayden ```
 
 - Once the new sudo user was created I switched to that account using ``` su hayden ```. 
+- After switching accounts I changed the host name of the system to be Rw01-hayden. This was done using the command ``` sudo hostnamectl set-hostname Rw01-hayden ```. 
+- The final step in setting up Rw01 was to configure the IP address. This was configured using the command ``` sudo nmtui ``` to open the network manager GUI. From there the IP address was set to the assigned IP address, the Gateway and DNS server were also set using the assigned IP addresses. 
+
+ ### Issues Faced
+- I made a mistake when configuring the IP address and forgot to add the subnet prefix at the end of the IP address in nmtui. Thus when I quit nmtui it set the subnet prefix to /8. To fix this I had to go back in nmtui and set it to the correct subnet prefix. This alone does not solve the issue as simply quitting the network manager does not reset the connection configurations. TO reset the configurations I had to turn the connection off and back on. This was done using the following set of commands:
+```
+sudo nmcli connection down <connection-name>
+sudo nmcli connection up <connection-name>
+```
