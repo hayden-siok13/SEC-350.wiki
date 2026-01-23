@@ -50,3 +50,8 @@ Log01: This is the organization’s Rocky log server (in DMZ for now)
 sudo nmcli connection down <connection-name>
 sudo nmcli connection up <connection-name>
 ```
+
+## Configuring Basic Routing on Fw01
+The firewall we will be using for these labs is vyOS, which is a fully functional but console based network appliance that is a favorite among networking and security professionals. For this lab it is going to be dealt with as a router, saving firewall functionality for later labs. For this lab the goal will be to join fw01's three network interfaces to the appropriate networks and providing NAT service to clients residing on those networks. 
+
+- The first step for setting up Fw01 is to add two more Network Devices in Proxmox before turning on the firewall. net0 is set to WAN, net1 is set to DMZ, and net2 is set to LAN
