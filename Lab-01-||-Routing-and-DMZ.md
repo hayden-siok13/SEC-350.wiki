@@ -65,4 +65,15 @@ exit
 ```
 - Once the host name was set exiting back to the login prompt will show the new hostname of the system. Accurate hostnames are very important in security logging and monitoring scenarios. 
 - Next is to check and make sure that none of the interfaces are configured with DHCP. To check the interface configurations use the command ``` show interfaces ```. This will show the interfaces and their configurations. Any that say DHCP need to have a delete command run to delete the DHCP configuration. If there is no DHCP configuration then this step can be skipped. 
-- 
+- After making sure DHCP is not configured on any of the interfaces, descriptions for each interface should be set. These description should be short and tell what each interface is for. The commands to do this are as follows:
+```
+configure
+set interfaces ethernet eht0 description <description>
+commit
+save
+exit
+``` 
+- Descriptions need to be given for each Interfaces, corresponding to the WAN, DMZ, or LAN network associated with the interface. 
+- Now the IP addresses must be set for each interface. The command syntax to do this is ``` set interfaces ethernet ethX address IPADDRESS/MASK ``` where X is the number interface you want to set the IP address for and IPADDRESS is the IP address and /MASK is the subnet mask. 
+- Now the Gateway and DNS must be set up and specified. For this lab both and DNS and Gateway are going to be set to the same IP address. The Gateway can be set using the command ``` set protocols static route 0.0.0.0/0 next-hop IPADDRESS ```. The DNS can be set by using the command ``` set system name-server IPADDRESS ```.
+- Make sure all configuration commands are run in configure and to commit and save after running the configuration commands. 
