@@ -54,4 +54,15 @@ sudo nmcli connection up <connection-name>
 ## Configuring Basic Routing on Fw01
 The firewall we will be using for these labs is vyOS, which is a fully functional but console based network appliance that is a favorite among networking and security professionals. For this lab it is going to be dealt with as a router, saving firewall functionality for later labs. For this lab the goal will be to join fw01's three network interfaces to the appropriate networks and providing NAT service to clients residing on those networks. 
 
-- The first step for setting up Fw01 is to add two more Network Devices in Proxmox before turning on the firewall. net0 is set to WAN, net1 is set to DMZ, and net2 is set to LAN
+- The first step for setting up Fw01 is to add two more Network Devices in Proxmox before turning on the firewall. net0 is set to WAN, net1 is set to DMZ, and net2 is set to LAN. 
+- After the Network devices were added the firewall can be turned on. The next step is to set the host name. This is done by using the following set of commands:
+```
+configure
+set system host-name fw1-name
+commit
+save
+exit
+```
+- Once the host name was set exiting back to the login prompt will show the new hostname of the system. Accurate hostnames are very important in security logging and monitoring scenarios. 
+- Next is to check and make sure that none of the interfaces are configured with DHCP. To check the interface configurations use the command ``` show interfaces ```. This will show the interfaces and their configurations. Any that say DHCP need to have a delete command run to delete the DHCP configuration. If there is no DHCP configuration then this step can be skipped. 
+- 
