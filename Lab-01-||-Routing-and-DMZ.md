@@ -77,3 +77,29 @@ exit
 - Now the IP addresses must be set for each interface. The command syntax to do this is ``` set interfaces ethernet ethX address IPADDRESS/MASK ``` where X is the number interface you want to set the IP address for and IPADDRESS is the IP address and /MASK is the subnet mask. 
 - Now the Gateway and DNS must be set up and specified. For this lab both and DNS and Gateway are going to be set to the same IP address. The Gateway can be set using the command ``` set protocols static route 0.0.0.0/0 next-hop IPADDRESS ```. The DNS can be set by using the command ``` set system name-server IPADDRESS ```.
 - Make sure all configuration commands are run in configure and to commit and save after running the configuration commands. 
+
+## Configuring web01
+Web01 is a Rocky Web Server that will be placed on the DMZ network with an IP address of 172.16.50.3/29.
+
+ - The first step to configuring web01 is to make sure that the network adapter is set to the the DMZ network before powering on the machine to configure. This step is done in proxmox under the hardware tab. Clicking on the network device and then selecting edit. From the edit page select the desired next work then okay. Now the vm can be started and configured.
+- Once the Rocky VM started the first thing done was to create a sudo user. This was done by using the following set of commands: ``` sudo adduser username ``` (where username is replaced with desired username) ``` sudo passwd username ``` (to set the password for the given username) ``` sudo usermod -aG wheel username ``` (to add the given username to the wheel group, giving sudo privilege).
+-  The password setting command shown above can also be used to change the password of the default account. 
+- The host name can be set using the command ``` sudo hostnamectl set-hostname new-hostname ``` (where new-hostname is replaced with the desired hostname). To verify the host name change the command ``` hostname ``` can be run to display the host name. 
+- The following set of commands will walk through setting the IP/Netmask, Gateway, DNS server, and Automatic Connection.
+
+``` nmcli device status ``` To get the interface name
+
+``` sudo nmcli connection modify ens18 ipv4.method manual ``` Sets ens18(replace with own interface) to static configuration
+
+``` sudo nmcli connection modify ens18 ipv4.addresses 172.16.50.3/29 ``` Sets IP address and netmask 
+
+``` sudo nmcli connection modify ens18 ipv4.gateway 172.16.50.2 ``` Sets gateway
+
+``` sudo nmcli connection modify ens18 ipv4.dns "172.16.50.2" ``` Sets DNS servers (for multiple sperate by space)
+
+``` sudo nmcli connection down ens18 && sudo nmcli connection up ens18 ``` To apply changes
+
+``` sudo nmcli connection modify ens18 connection.autoconnect yes ``` To ensure the connection starts on boot
+
+``` ip addr show ens18 ``` to check IP configuration, ``` ip route ``` to check gateway, and ``` cat /etc/resolv.conf ``` to check DNS server(s).
+
