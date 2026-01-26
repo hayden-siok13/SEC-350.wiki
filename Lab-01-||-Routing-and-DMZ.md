@@ -79,7 +79,10 @@ exit
 - Make sure all configuration commands are run in configure and to commit and save after running the configuration commands. 
 
 ## Configuring fw01 for NAT and DNS forwarding
-The following command block will show the commands needed to set up NAT and DNS forwarding on fw01:
+
+### NAT Forwarding
+The following command block will show the commands needed to set up NAT forwarding on fw01:
+
 ```
 configure
 set nat source rule 10 description "NAT FROM DMZ to WAN"
@@ -92,6 +95,16 @@ save
 
 To check configurations exit from configure mode and run ``` show nat source rule 10 ```
 
+### DNS Forwarding
+The following command block will show the commands for setting up DNS forwarding on fw01:
+
+```
+set service dns forwarding listen-address 172.16.50.2
+set service dns forwarding allow-from 172.16.50.0/29
+set service dns forwarding system
+commit
+save
+```
 
 
 ## Configuring web01
