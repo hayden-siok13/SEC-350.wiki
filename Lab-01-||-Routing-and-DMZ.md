@@ -78,6 +78,22 @@ exit
 - Now the Gateway and DNS must be set up and specified. For this lab both and DNS and Gateway are going to be set to the same IP address. The Gateway can be set using the command ``` set protocols static route 0.0.0.0/0 next-hop IPADDRESS ```. The DNS can be set by using the command ``` set system name-server IPADDRESS ```.
 - Make sure all configuration commands are run in configure and to commit and save after running the configuration commands. 
 
+## Configuring fw01 for NAT and DNS forwarding
+The following command block will show the commands needed to set up NAT and DNS forwarding on fw01:
+```
+configure
+set nat source rule 10 description "NAT FROM DMZ to WAN"
+set nat source rule 10 outbound-interface name eth0
+set nat source rule 10 source address 172.16.50.0/29
+set nat source rule 10 translation address masquerade
+commit
+save
+```
+
+To check configurations exit from configure mode and run ``` show nat source rule 10 ```
+
+
+
 ## Configuring web01
 Web01 is a Rocky Web Server that will be placed on the DMZ network with an IP address of 172.16.50.3/29.
 
