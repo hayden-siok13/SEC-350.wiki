@@ -132,3 +132,16 @@ Web01 is a Rocky Web Server that will be placed on the DMZ network with an IP ad
 
 ``` ip addr show ens18 ``` to check IP configuration, ``` ip route ``` to check gateway, and ``` cat /etc/resolv.conf ``` to check DNS server(s).
 
+## Configuring log01
+The log server is going to be initially put on the DMZ network, and later the server will be placed in a segmented area of the network. 
+- The first step to configuring log is the same as web01, going into proxmox and making sure that it is on the DMZ network. 
+- Once that was done the system could be started, where the IP address of the system needs to be configured, and the hostname of the system needs to be changed. 
+- The IP address was set using the same commands used for web01:
+```
+sudo nmcli connection modify ens18 ipv4.addresses 172.16.50.5/29
+sudo nmcli connection modify ens18 ipv4.gateway 172.16.50.2
+sudo nmcli connection modify ens18 ipv4.dns "172.16.50.2"
+sudo nmcli connection modify ens18 ipv4.method manual
+sudo nmcli connection down ens18 && sudo nmcli connection up ens18
+sudo nmcli connection modify ens18 connection.autoconnect yes
+```
