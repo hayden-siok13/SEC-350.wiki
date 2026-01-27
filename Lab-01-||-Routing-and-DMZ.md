@@ -145,3 +145,16 @@ sudo nmcli connection modify ens18 ipv4.method manual
 sudo nmcli connection down ens18 && sudo nmcli connection up ens18
 sudo nmcli connection modify ens18 connection.autoconnect yes
 ```
+
+## Configuring httpd on web01
+- To check if httpd(Apache) is installed on the system run ``` dnf list installed httpd ```. If it is not installed there will be an error message: "Error: No matching Packages to list".
+- To install httpd ``` sudo dns install httpd ```
+- To start the service ``` sudo systemctl start httpd ```
+- To enable httpd to start on boot ``` sudo systemctl enable httpd ```
+- To verify httpd is running ``` sudo systemctl status httpd ```
+- To configure/open HTTP/HTTPS ports:
+```
+sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --reload
+```
