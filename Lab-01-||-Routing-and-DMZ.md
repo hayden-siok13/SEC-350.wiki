@@ -158,3 +158,10 @@ sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --permanent --add-service=https
 sudo firewall-cmd --reload
 ```
+
+## Configuring rsyslog services on log01
+Log01 will be receiving syslog traffic from fw01 and web01. The first step in doing this will be to make sure that syslog is installed on log01. This can be check using some of the following commands:
+- Check if syslog is running: ``` systemctl status rsyslog ```
+- Check if the package is installed: ``` rpm -qa | grep rsyslog ``` or ``` dnf list installed rsyslog ```
+- If rsyslog is not installed it can be installed and started using: ``` sudo dnf install rsyslog ``` and ``` sudo systemctl enable --now rsyslog ```
+
