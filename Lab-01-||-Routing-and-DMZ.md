@@ -165,3 +165,36 @@ Log01 will be receiving syslog traffic from fw01 and web01. The first step in do
 - Check if the package is installed: ``` rpm -qa | grep rsyslog ``` or ``` dnf list installed rsyslog ```
 - If rsyslog is not installed it can be installed and started using: ``` sudo dnf install rsyslog ``` and ``` sudo systemctl enable --now rsyslog ```
 
+After making sure that rsyslog is installed or downloading it. Traffic for UPD and TCP on port 514 needs to be allowed permanently. This can be done using the following commands:
+```
+sudo firewall-cmd --permanent --add-port=514/udp
+sudo firewall-cmd --permanent --add-port=514/tcp
+sudo firewall-cmd --reload
+```
+Next was to change the /etc/rsyslog.conf file to recieve syslog messages over ports 514 rcp and udp. This is done by uncommenting the lines shown in the screenshot below:
+
+<img width="500" height="181" alt="image" src="https://github.com/user-attachments/assets/972dc950-65ab-46d4-b1ab-9e5104ba5750" />
+
+Note: The lines show just need to be uncommented, no changes need to be made to the text.
+
+Once the configuration file changes were made and saved rsyslog needed to be restarted. This can be done using ``` sudo systemctl restart rsyslog ```
+
+To check if rsyslog is listening to the appropriate ports run ``` netstat -tupan : grep 514 ```
+
+## Configuring Rsyslog Client on Web01
+Test if rsyslog is installed and running on web01. If it is not install and start it. Then create the following file /etc/rsyslog.d/sec350.conf and restart rsyslog on web01. The syslog file should look as shown in the following screenshot:
+
+<img width="677" height="36" alt="image" src="https://github.com/user-attachments/assets/285afeab-a452-4ef2-8295-b3430131ffe2" />
+
+The line shown in sec350.conf means:
+
+user=syslog facility
+
+notice=syslog priority
+
+@=UDP, @@ means TCP, for this we are only going to send UDP hence the single @
+
+172.16.50.5 = Remote Syslog Server
+
+
+
