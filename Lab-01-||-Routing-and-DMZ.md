@@ -196,5 +196,8 @@ notice=syslog priority
 
 172.16.50.5 = Remote Syslog Server
 
+Don't forget to restart rsyslog after creating the conf file. 
+
+To test if log01 is properly receiving logs from web01, run the command ``` logger -t test TESTFROMWEB01TOLOG01 ``` on web01. After doing that go to log01 and run the command ``` sudo tail -f /var/log/messages ``` the last line of the tail output will show the TESTFROMWEB01TOLOG01 message if it is successfully receiving logs. 
 
 
