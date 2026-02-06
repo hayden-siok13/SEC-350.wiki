@@ -7,3 +7,4 @@ TO fix the time zone problem on RW01 a line needs to be commented out of the rsy
 <img width="549" height="294" alt="image" src="https://github.com/user-attachments/assets/0b8d982d-6238-4460-87a4-3ec9275e5d75" />
 
 After doing so make sure to restart rsyslog. 
+
