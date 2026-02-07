@@ -19,4 +19,18 @@ As with Rw01 and Web01 the rsyslog.conf file also needs to have a line commented
 <img width="642" height="249" alt="image" src="https://github.com/user-attachments/assets/47ea8f6a-af4a-42f3-a367-a32c76422068" />
 
 ## Setting up Mgmt01
-Next was to begin setting up the systems that will be on our LAN. The first of these systems to be set up is our xubuntu Mgmt01 system. The first step to setting up the mgmt01 system is to set it to the LAN network in proxmox. Once that was done next was to power on the system and configure the IP address, change default password, create a named administrative user, and install chrome remote desktop. 
+Next was to begin setting up the systems that will be on our LAN. The first of these systems to be set up is our xubuntu Mgmt01 system. The first step to setting up the mgmt01 system is to set it to the LAN network in proxmox. Once that was done next was to power on the system and configure the IP address, change default password, create a named administrative user, and install chrome remote desktop. The following list will cover the commands/steps taken to configure mgmt.
+1. Placing Mgmt01 on LAN
+     - Done by going to the VM in proxmox, going to the hardware page, selecting the Network Device, choosing to edit, and finally selecting the desired LAN network.
+2. Giving it an IP address
+     - This was done by going to the network manager GUI on the xubuntu system and manually setting the IP address, netmask, and gateway.
+3. To change the default password
+     - This was done using the command ``` sudo passwd champuser ``` and setting the password to the desired password.
+4. Create a named administrative user
+     - This was done using the following set of commands:
+     ```
+     
+
+## NAT Rules On Vyos for LAN
+Now that we have some systems on our LAN we need to create NAT rules on Vyos to allow for traffic to pass through to the LAN network. These NAT rules can be set using the following set of commands:
+```
