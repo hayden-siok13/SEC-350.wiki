@@ -8,3 +8,12 @@ TO fix the time zone problem on RW01 a line needs to be commented out of the rsy
 
 After doing so make sure to restart rsyslog. 
 
+## Web01
+The time zone issue for logging also needs to be fixed on  Web01. This is fixed by commenting out a line of the /etc/rsyslog.conf file. Web01 uses an older version of rsyslog meaning that the line that needing to be commented out is different from the screenshot shown above. The line that needs to be commented out on web01 can be seen in the screenshot below:
+
+<img width="642" height="249" alt="image" src="https://github.com/user-attachments/assets/bb3b1544-efca-4719-b2c9-ac3f36dfd636" />
+
+## Log01
+
+
+<img width="642" height="249" alt="image" src="https://github.com/user-attachments/assets/47ea8f6a-af4a-42f3-a367-a32c76422068" />
