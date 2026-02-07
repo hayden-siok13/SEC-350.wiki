@@ -14,6 +14,9 @@ The time zone issue for logging also needs to be fixed on  Web01. This is fixed 
 <img width="642" height="249" alt="image" src="https://github.com/user-attachments/assets/bb3b1544-efca-4719-b2c9-ac3f36dfd636" />
 
 ## Log01
-
+As with Rw01 and Web01 the rsyslog.conf file also needs to have a line commented out to fix the time zone issue. Log01 has the same version of rsyslog as Web01. The screenshot below shows the line that needed to be commented out:
 
 <img width="642" height="249" alt="image" src="https://github.com/user-attachments/assets/47ea8f6a-af4a-42f3-a367-a32c76422068" />
+
+## Setting up Mgmt01
+Next was to begin setting up the systems that will be on our LAN. The first of these systems to be set up is our xubuntu Mgmt01 system. The first step to setting up the mgmt01 system is to set it to the LAN network in proxmox. Once that was done next was to power on the system and configure the IP address, change default password, create a named administrative user, and install chrome remote desktop. 
