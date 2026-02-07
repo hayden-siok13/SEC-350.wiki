@@ -29,7 +29,10 @@ Next was to begin setting up the systems that will be on our LAN. The first of t
 4. Create a named administrative user
      - This was done using the following set of commands:
      ```
-     
+     sudo adduser hayden
+     sudo usermod -aG sudo hayden
+     sudo passwd hayden
+     ```
 
 ## NAT Rules On Vyos for LAN
 Now that we have some systems on our LAN we need to create NAT rules on Vyos to allow for traffic to pass through to the LAN network. These NAT rules can be set using the following set of commands:
