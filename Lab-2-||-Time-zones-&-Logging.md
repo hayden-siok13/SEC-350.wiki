@@ -37,3 +37,27 @@ Next was to begin setting up the systems that will be on our LAN. The first of t
 ## NAT Rules On Vyos for LAN
 Now that we have some systems on our LAN we need to create NAT rules on Vyos to allow for traffic to pass through to the LAN network. These NAT rules can be set using the following set of commands:
 ```
+configure
+set nat source rule 20 description "NAT FROM LAN to WAN" 
+set nat source rule 20 outbound-interface name tho0
+set nat source rule 20 source address 172.16.150.0/24
+set nat source rule 20 translation address masquerade
+commit
+save
+```
+
+To check the configurations run ```show nat source rule 20```. 
+
+The following commands will cover how to setup DNS forwarding for the LAN network.
+
+```
+set service dns forwarding listen-address 172.16.150.2
+set service dns forwarding allow-from 172.16.150.0/24
+commit
+save
+```
+
+## Configuring Remote Desktop on MGMT01
+
+
+
