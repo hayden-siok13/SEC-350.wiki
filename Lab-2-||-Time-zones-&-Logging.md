@@ -79,6 +79,10 @@ Once the file has been created restart the rsyslog service on log01 and repeat t
 
 
 ## Logging Authorization Events on Web01
-This section will cover the modifying of the rsyslog client configuration on web01, so that authentication events are forwarded to our log server. 
+This section will cover the modifying of the rsyslog client configuration on web01, so that authentication events are forwarded to our log server. To do this the sec350.conf file made earlier needs to be edited to add the following line:
+
+``` authpriv.* @172.16.50.5 ```
+
+After making this configuration change, rsyslog needs to be restarted on web01. 
 
 
