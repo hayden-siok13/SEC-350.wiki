@@ -61,3 +61,24 @@ save
 
 
 
+
+## Log Organization
+Having all of our remote logs stuffed into log01's /var/log/messages or /var/log/secure is not helpful. Remote logs should be segregated and ideally stored on reliable and redundant storage in a manner that supports dealing with discrete event types. We are going to store logs in a directory hierarchy in order to provide this organization. 
+
+First thing we are going to do is to back out of our changes from earlier in the lab to the main /etc/rsyslog.conf file on log01 and make a custom "drop-in" configuration file for sec350. This means re-commenting out the line from earlier. The ones shown in the screenshot below:
+
+<img width="460" height="168" alt="image" src="https://github.com/user-attachments/assets/cf67cd08-c90b-486a-88d8-24a56915ac40" />
+
+After commenting out the lines highlighted above, next is to create a new .conf file in /etc/rsyslog.d. THe contents of the file should match the screenshot below:
+
+<img width="699" height="166" alt="image" src="https://github.com/user-attachments/assets/65558d28-eb84-4655-8356-4e3f404901e4" />
+
+This configuration file will dynamically create and name files based upon hostname, date and process name. Input over udp 514 is associated with the RemoteDevice ruleset, which in turn uses the dynamic template configuration called suido"DynFile". 
+
+Once the file has been created restart the rsyslog service on log01 and repeat the tests from the first logging lab using logger on web01. The log created for the test should be found in /var/log/remote-rsyslog/.
+
+
+## Logging Authorization Events on Web01
+This section will cover the modifying of the rsyslog client configuration on web01, so that authentication events are forwarded to our log server. 
+
+
