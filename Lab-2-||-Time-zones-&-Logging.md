@@ -119,6 +119,7 @@ save
 For better security, you can use SSH keys instead of a password. THe process to setting up key authentication is shown below:
 
 ```
+configure
 set system login user <username> authentication public-keys mykey type ssh-rsa
 set system login user <username> authentication public-keys mykey key 'generated-key'
 commit
