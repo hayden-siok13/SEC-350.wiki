@@ -89,7 +89,7 @@ After making this configuration change, rsyslog needs to be restarted on web01.
 Now we are going to adjust the VyOS configuration to send authentication messages from fw01 to log01. VyOS does produce a lot of seemingly innocuous authentication messages which we are going to have to deal with at some point. To send authentication messages from fw01 to log01 use the following set of commands:
 ```
 configure
-set system rsyslog remote 172.16.50.5 facility authpriv level info
+set system syslog remote 172.16.50.5 facility authpriv level info
 commit
 save
 ```
