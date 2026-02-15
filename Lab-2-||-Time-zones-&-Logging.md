@@ -85,4 +85,43 @@ This section will cover the modifying of the rsyslog client configuration on web
 
 After making this configuration change, rsyslog needs to be restarted on web01. 
 
+## Logging Authorization Events on fw01
+Now we are going to adjust the VyOS configuration to send authentication messages from fw01 to log01. VyOS does produce a lot of seemingly innocuous authentication messages which we are going to have to deal with at some point. To send authentication messages from fw01 to log01 use the following set of commands:
+```
+configure
+set system rsyslog remote 172.16.50.5 facility authpriv level info
+commit
+save
+```
+
+### How to create a user on VyOS
+The following set of commands will cover the steps to creating a user in VyOS
+```
+configure
+set system login user <username> authentication plaintext-password <password>
+set system login user <username> level <privilege level>
+commit
+save
+```
+
+The privilege level's that can be assigned to a user are _admin_(gives full access) or _operator_(limited access). 
+
+### How to change a password on VyOS
+The following set of commands will cover the steps needed to configure/change a password for a user.
+```
+configure
+set system login user <username> authentication plaintext-password <new_password>
+commit
+save
+```
+
+### SSH Key Authentication
+For better security, you can use SSH keys instead of a password. THe process to setting up key authentication is shown below:
+
+```
+set system login user <username> authentication public-keys mykey type ssh-rsa
+set system login user <username> authentication public-keys mykey key 'generated-key'
+commit
+save
+```
 
