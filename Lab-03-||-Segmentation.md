@@ -1,2 +1,14 @@
 # Overview
 For this lab our goal is to segment our network by adding a new firewall and a new network (mgmt). We will also retire out log01 server, and replace it with a new server on the mgmt network. 
+
+## Configuring wks01
+The first steps of this lab are to set up and configure the wks01 windows system. The things that need to be done to wks01 are to configure the network settings, create a named user and add it to the hosts local administrators group, and change the hostname. These can all be done following the list below:
+- Network Configuration Steps:
+  1. Network & Internet Settings > Change Adapter Options > Ethernet > Properties > Internet Protocol Version 4 (double click or select configure) > Set IPv4 address & DNS
+- Creating a Named User:
+  1. ```Powershell   New-LocalUser -Name "USERNAME" -Password (ConvertTo-SecureString "Passwword" -AsPlainText -Force) ```
+  2. Optional additions to the command above ```Powershell   -FullName "Full Name" -Description "Description" ```
+- Adding User to the Administrators Group:
+  1. ```Powershell   Add-LocalGroupMember -Group "Administrators" -Member "Username"```
+- Changing The Hostname
+  1. ```Powershell   Rename-Computer -NewName "New-Hostname" ```
