@@ -36,3 +36,6 @@ set nat source rule 30 translation address masquerade
 commit
 save
 ```
+
+## Configuring fw-mgmt
+To start off the configurations for the mgmt firewall, a network device needs to be added in the hardware section of proxmox. After adding the second network device, the network assignments need to be changed. The first one needs to be set to the LAN and the second one needs to be set to MGMT. Once that is done the system can be powered on and logged into. From there configure the firewall's hostname with interface descriptions and interface addresses. 
