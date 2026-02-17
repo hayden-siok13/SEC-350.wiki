@@ -30,8 +30,8 @@ NAT rules need to be created on the firewall to allow the MGMT network be able t
 ```
 configure
 set nat source rule 30 description "NAT FROM MGMT to WAN" 
-set nat source rule 30 outbound-interface name tho0
-set nat source rule 30 source address 172.16.150.0/24
+set nat source rule 30 outbound-interface name eth0
+set nat source rule 30 source address 172.16.200.0/28
 set nat source rule 30 translation address masquerade
 commit
 save
