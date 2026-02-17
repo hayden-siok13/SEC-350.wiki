@@ -39,7 +39,7 @@ Now that we have some systems on our LAN we need to create NAT rules on Vyos to 
 ```
 configure
 set nat source rule 20 description "NAT FROM LAN to WAN" 
-set nat source rule 20 outbound-interface name tho0
+set nat source rule 20 outbound-interface name eth2
 set nat source rule 20 source address 172.16.150.0/24
 set nat source rule 20 translation address masquerade
 commit
