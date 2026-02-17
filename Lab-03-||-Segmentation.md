@@ -20,5 +20,5 @@ Add-LocalGroupMember -Group "Administrators" -Member "Username"
 
 - Changing The Hostname
   1. ```PowerShell
-Rename-Computer -NewName "New-Hostname" 
-```
+        Rename-Computer -NewName "New-Hostname" 
+     ```
