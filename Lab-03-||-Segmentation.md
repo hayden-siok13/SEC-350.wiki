@@ -6,7 +6,7 @@ The first steps of this lab are to set up and configure the wks01 windows system
 - Network Configuration Steps:
   1. Network & Internet Settings > Change Adapter Options > Ethernet > Properties > Internet Protocol Version 4 (double click or select configure) > Set IPv4 address & DNS
 - Creating a Named User:
-  1. ```PowerShell
+  1. ```powershell
 New-LocalUser -Name "USERNAME" -Password (ConvertTo-SecureString "Passwword" -AsPlainText -Force) 
 ```
   2. Optional additions to the command above ```PowerShell
