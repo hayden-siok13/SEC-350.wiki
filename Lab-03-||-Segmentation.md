@@ -1,0 +1,2 @@
+# Overview
+For this lab our goal is to segment our network by adding a new firewall and a new network (mgmt). We will also retire out log01 server, and replace it with a new server on the mgmt network. 
