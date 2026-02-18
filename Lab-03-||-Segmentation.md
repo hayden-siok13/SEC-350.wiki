@@ -39,3 +39,78 @@ save
 
 ## Configuring fw-mgmt
 To start off the configurations for the mgmt firewall, a network device needs to be added in the hardware section of proxmox. After adding the second network device, the network assignments need to be changed. The first one needs to be set to the LAN and the second one needs to be set to MGMT. Once that is done the system can be powered on and logged into. From there configure the firewall's hostname with interface descriptions and interface addresses. 
+- To set the hostname: 
+```
+configure
+set system host-name <hostname>
+commit
+save
+exit
+```
+- To set interface descriptions:
+```
+configure
+set interface ethernet eth0 description <description>
+commit
+save
+exit
+```
+- To assign IP addresses to each interface:
+```
+configure
+set interface ethernet ethX address IPADDRESS/MASK
+commit
+save
+exit
+```
+- To set the Gateway:
+```
+configure
+set protocols static route 0.0.0.0/0 next-hop IPADDRESS
+commit
+save
+exit
+```
+- To set the DNS:
+```
+configure
+set system name-server IPADDRESS
+commit
+save
+exit
+```
+- To set DNS Forwarding:
+```
+configure
+set service dns forwarding listen-address IPADDRESS
+set service dns forwarding allow-from IPADDRESS/MASK
+commit
+save
+exit
+```
+
+## Configuring mgmt02
+The next step in the lab is to configure the mgmt02 system. This is a windows server that will be put on the MGMT network. This system needs to have its network settings configured, a named administrative user added, and the host named changed. 
+- Network Configuration Steps:
+  1. Network & Internet Settings > Change Adapter Options > Ethernet > Properties > Internet Protocol Version 4 (double click or select configure) > Set IPv4 address & DNS
+- Creating a Named User:
+  1. ```powershell
+     New-LocalUser -Name "USERNAME" -Password (ConvertTo-SecureString "Passwword" -AsPlainText -Force) 
+     ```
+
+  2. Optional additions to the command above:
+```powershell
+-FullName "Full Name" -Description "Description" 
+```
+
+- Adding User to the Administrators Group:
+  1. ```powershell
+     Add-LocalGroupMember -Group "Administrators" -Member "Username"
+     ```
+
+- Changing The Hostname
+  1. ```powershell
+     Rename-Computer -NewName "New-Hostname" 
+     ```
+
+## 
