@@ -129,3 +129,24 @@ set protocols rip interface eht0
 set protocols rip network '172.16.200.0/28'
 ```
 
+## Configuring Wazuh Server
+Wazuh is an ubuntu server. It will be configured on the MGMT network. Note, it may take awhile to boot due to it looking for a non-existent dhcp server. The configuring that needs to be done on this server is to set the network information(this server uses netplan), add a sudoer user, and to change the hostname.
+- Network Configuration Steps
+  1. Edit the netplan config file found at /etc/netplan/50-cloud-init.yaml
+  2. The file should be configured as follows(note: indentation matters):
+``` yaml
+network:
+  version: 2
+  ethernets:
+    eth0:               # Replace with your interface name
+      dhcp4: false
+      addresses:
+        - 192.168.1.100/24           # Replace with your static IP and subnet mask
+      nameservers:
+        addresses:
+          - 8.8.8.8              # Replace with your DNS address
+      routes:
+        - to: default
+          via: 192.168.1.1      # Replace with your gateway IP
+```
+  3. To apply the changes run ``` sudo netplan apply ```
