@@ -113,4 +113,19 @@ The next step in the lab is to configure the mgmt02 system. This is a windows se
      Rename-Computer -NewName "New-Hostname" 
      ```
 
-## 
+## RIP on fw01 and fw-mgmt
+Rather than double NAT from MGMT to LAN and LAN to WAN we will implement RIP which will greatly simplify the routing from MGMT to LAN. It will also increase our visibility for sensors outside of the MGMT network. 
+- Fw01: To enable RIP on eth2(LAN) and advertise the DMZ network
+``` 
+set protocols rip interface eth2
+#share routes to the DMZ
+set protocols rip network IPADDRESS
+```
+
+- fw-mgmt: To enable RIP on eht0(LAN)  and advertise the MGMT network
+```
+set protocols rip interface eht0
+#share routes to the management network
+set protocols rip network '172.16.200.0/28'
+```
+
