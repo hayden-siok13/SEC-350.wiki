@@ -150,3 +150,9 @@ network:
           via: 192.168.1.1      # Replace with your gateway IP
 ```
   3. To apply the changes run ``` sudo netplan apply ```
+- Creating a sudoer user:
+  1. Create user using ``` sudo adduser username ```
+  2. Grant sudo privileges using ``` sudo usermod -aG sudo username ```
+- Changing hostname:
+  1. Change the hostname using ``` sudo hostnamectl set-hostname newhostname ```
+
