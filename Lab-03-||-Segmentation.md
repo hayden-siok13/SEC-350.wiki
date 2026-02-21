@@ -156,3 +156,19 @@ network:
 - Changing hostname:
   1. Change the hostname using ``` sudo hostnamectl set-hostname newhostname ```
 
+## Updating Client Logging Configurations
+fw01 and web01 now have stale syslog configurations due to log01's decommission. Remove those log forwarding messages from the VyOS syslog configuration and the web01 client configuration. In labs to come wazuh agents will forwards specific messages(instead of all of them). 
+- On web01, remove your syslog dropin configuration from /etc/rsyslog.d
+   1. This was deleted using ``` sudo rm /etc/rsyslog.d/sec350.conf ```
+- On fw01, delete syslog host 172.16.50.5 setting from configuration
+   - Pro Tip: Not sure of Vyos syntax? You can Tab Complete syntax elements(reducing syntax errors), and Double Tab to display available syntax elements. 
+      1. To remove the host setting configuration use:
+         ```
+         configure
+         delete system syslog remote 172.16.50.5
+         commit
+         save
+         ```
+
+## 
+
