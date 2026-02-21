@@ -236,3 +236,4 @@ set system syslog local facility local7 level 'debug'
 ```
 
 ## Network Diagram
+<img width="450" height="544" alt="image" src="https://github.com/user-attachments/assets/9b17a5c7-78f3-4900-b305-e83615b1ea26" />
