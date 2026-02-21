@@ -170,5 +170,9 @@ fw01 and web01 now have stale syslog configurations due to log01's decommission.
          save
          ```
 
-## 
+## Firewall Configurations for fw01 and fw-mgmt
+- Fw01:
+``` 
+set nat source rule
+set nat source rule
 
