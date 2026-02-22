@@ -26,3 +26,17 @@ For a single node installation on Wazuh. We ran the following command on our Waz
 The Groups can be found by clicking on Wazuh in the top left of the web page. This will bring up a drop down selection. Select Management to see the Management directory. In the Management directory there is an Administration section. Under the Administration section is where groups can be found. Selecting it will bring up the groups page. A new group can be added by selecting the "Add new group" option on the right hand side of the screen. This will ask for the group name. Give the desired group name and select to save. That will create the new group, with the given name. 
 
 ### Creating an Agent
+To create an agent through the wazuh web page is fairly simple. If there are no agent there will be a message on the home page containing a link to the agent creation page. If there is already a created agent and a new agent needs to be made it can be made by selecting the drop down next to the Wazuh title in the top left and selecting Agents. From there follow through with the agent creation page selecting the options for the desired agent creation. For this lab we used the following configurations:
+- Operating System: Redhat/CentOS
+- Version: CentOS 6 or higher
+- Architecture: x86_64
+- Wazuh Server Address: 172.16.200.10
+- Group: Linux
+- Install/Enroll Agent: ``` sudo WAZUH_MANAGER='<WazuhServerIP>' WAZUH_AGENT_GROUP='<GroupName>' yum install https://packages.wazuh.com/4.x/yum/wazuh-agent-4.3.11-1.x86_64.rpm ```
+- Start The Agent: ``` 
+                   sudo systemctl daemon-reload
+                   sudo systemctl enable wazuh-agent
+                   sudo systemctl start wazuh-agent
+                   ```
+
+## 
