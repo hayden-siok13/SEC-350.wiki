@@ -33,7 +33,8 @@ To create an agent through the wazuh web page is fairly simple. If there are no 
 - Wazuh Server Address: 172.16.200.10
 - Group: Linux
 - Install/Enroll Agent: ``` sudo WAZUH_MANAGER='<WazuhServerIP>' WAZUH_AGENT_GROUP='<GroupName>' yum install https://packages.wazuh.com/4.x/yum/wazuh-agent-4.3.11-1.x86_64.rpm ```
-- Start The Agent: ``` 
+- Start The Agent: 
+                   ``` 
                    
                    sudo systemctl daemon-reload
                    
