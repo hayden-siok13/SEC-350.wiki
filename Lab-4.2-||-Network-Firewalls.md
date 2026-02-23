@@ -39,3 +39,29 @@ commit
 save
 ```
 
+### Step 2: Allow http Inbound
+Now we need to allow http traffic from the WAN to the DMZ intended for web01 using the following syntax.
+```
+configure
+set firewall ipv4 name WAN-to-DMZ rule 10 action accept
+set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp
+set firewall ipv4 name WAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80
+commit
+save
+```
+
+### Step 3: Allowing Established Connections Back Out Again
+Now that we have allowed connections in to web01, they need to be let back out so that web01 can be accessed. To do this we will be creating another firewall rule. The firewall rule will this time be on the DMZ-to-WAN firewall and will be set to number 1. For our environments we will reserve number 1 for two conditions. The first is to allow established connections back out again. The second would be to have an open rule where all connections are allowed. In such cases this would typically be the only rule on such a firewall. The syntax for setting this firewall rule is as follows.
+```
+configure
+set firewall ipv4 name DMZ-to-WAN rule 1 action accept
+set firewall ipv4 name DMZ-to-WAN rule 1 protocol all
+set firewall ipv4 name DMZ-to-WAN rule 1 state established enable
+commit
+save
+```
+
+
+
+
