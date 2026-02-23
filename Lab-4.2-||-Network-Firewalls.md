@@ -18,4 +18,24 @@ save
 
 ## Task 2 - Creating Default Drop and Log Rules Across Fw01
 
-### Step 1: WAN and DMZ Firwalls
+### Step 1: WAN and DMZ Firewalls
+We will create firewalls for WAN to DMZ and DMZ to WAN. Where we will lock them down with a default drop directive, and will log violations of the firewall rules. We will also assign firewalls to the respective direction of communication between zones. 
+
+- Firewalls for WAN and DMZ:
+```
+set firewall ipv4 name WAN-to-DMZ default-action drop
+set firewall ipv4 name DMZ-to-WAN default-action drop
+set firewall ipv4 name WAN-to-DMZ default-log
+set firewall ipv4 name DMZ-to-WAN default-log
+commit
+save
+```
+
+- Assign Firewalls to Zones
+```
+set firewall zone WAN from DMZ firewall name DMZ-to-WAN
+set firewall zone DMZ from WAN firewall name WAN-to-DMZ
+commit
+save
+```
+
