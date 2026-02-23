@@ -74,6 +74,7 @@ commit
 save
 ```
 - Assigning Firewalls to Zones
+```
 set firewall zone LAN from DMZ firewall name DMZ-to-LAN
 set firewall zone DMZ from LAN firewall name LAN-to-DMZ
 commit
