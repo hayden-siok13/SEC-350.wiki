@@ -40,4 +40,5 @@ sudo systemctl enable wazuh-agent
 sudo systemctl start wazuh-agent
 ```
 
-## 
+## Syslogs vs Agents
+After working with wazuh and agents it may seem as though syslog has no usefulness. This lab suggests that agent based reporting is far more useful. Even though that may seem like the case, there are network devices and applications that don't natively support the installation of agents. SYSLOG is usually a common denominator on these devices and can be leveraged to gain visibility into remote events. For our environments we will be using a combination of wazuh agents and syslog to accomplish this. 
