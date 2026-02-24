@@ -57,7 +57,7 @@ Now that we have allowed connections in to web01, they need to be let back out s
 configure
 set firewall ipv4 name DMZ-to-WAN rule 1 action accept
 set firewall ipv4 name DMZ-to-WAN rule 1 protocol all
-set firewall ipv4 name DMZ-to-WAN rule 1 state established enable
+set firewall ipv4 name DMZ-to-WAN rule 1 state established
 commit
 save
 ```
