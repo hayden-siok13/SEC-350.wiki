@@ -81,6 +81,10 @@ commit
 save
 ```
 
+### Step 5: Wazuh
+
+
+
 ## Fw-mgmt Configurations
 
 ### The First Step
@@ -119,6 +123,6 @@ save
 
 
 
-### Step 5: Wazuh
+
 
 
