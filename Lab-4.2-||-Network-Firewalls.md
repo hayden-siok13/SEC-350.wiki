@@ -194,10 +194,23 @@ commit
 save
 ```
 
+## The Third Step
+The next step is to configure firewall rules between LAN and MGMT. The needed functions for each firewall rules are as follows.
 
+### LAN-to-MGMT
+The LAN-to-MGMT firewall needs to allow:
+- 1514,1515/tcp from LAN to Wash
+- 443/tcp from mgmt01 on LAN to wazuh
+- 22/tcp from mgmt01 on LAN to wazu
+- established traffic back through the related firewall
 
+The firewall requirements listed above can be configured by
 
-
+### MGMT-to-LAN
+The MGMT-to-LAN firewall needs to allow:
+- MGMT to initiate any connection to the LAN
+- MGMT to initiate any connection to the DMZ
+- established traffic back again
 
 
 
