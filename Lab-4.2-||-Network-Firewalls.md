@@ -105,10 +105,10 @@ To allow the Wazuh agent on web01 to send logs and reports back to the Wazuh ser
 
 - Create the Firewalls & Link to Zone Policies:
 ```
-set firewall name LAN-to-DMZ default-action drop
-set firewall name LAN-to-DMZ default-log
-set firewall name DMZ-to-LAN default-action drop
-set firewall name DMZ-to-LAN default-log
+set firewall ipv4 name LAN-to-DMZ default-action drop
+set firewall ipv4 name LAN-to-DMZ default-log
+set firewall ipv4 name DMZ-to-LAN default-action drop
+set firewall ipv4 name DMZ-to-LAN default-log
 set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
 set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
 commit
@@ -117,7 +117,20 @@ save
 
 - Creating Firewall Rules to Allow 1514,1515 TCP through the DMZ-to-LAN firewall. Rules also need to be made to allow established connections back through. This can be done using the following:
 ```
+set firewall ipv4 name DMZ-to-LAN rule 10 description "agent to wazuh"
+set firewall ipv4 name DMZ-to-LAN rule 10 action accept
+set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10
+set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514,1515
+set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp
 
+set firewall ipv4 name DMZ-to-LAN rule 1 description "allow connections back out"
+set firewall ipv4 name DMZ-to-LAN rule 1 action accept
+set firewall ipv4 name DMZ-to-LAN rule 1 state established enable
+
+set firewall ipv4 name LAN-to-DMZ rule 1 description "allow connections back out"
+set firewall ipv4 name LAN-to-DMZ rule 1 action accept
+set firewall ipv4 name LAN-to-DMZ rule 1 state established enable
+```
 
 
 
