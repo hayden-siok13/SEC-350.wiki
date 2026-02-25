@@ -125,11 +125,11 @@ set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp
 
 set firewall ipv4 name DMZ-to-LAN rule 1 description "allow connections back out"
 set firewall ipv4 name DMZ-to-LAN rule 1 action accept
-set firewall ipv4 name DMZ-to-LAN rule 1 state established enable
+set firewall ipv4 name DMZ-to-LAN rule 1 state established
 
 set firewall ipv4 name LAN-to-DMZ rule 1 description "allow connections back out"
 set firewall ipv4 name LAN-to-DMZ rule 1 action accept
-set firewall ipv4 name LAN-to-DMZ rule 1 state established enable
+set firewall ipv4 name LAN-to-DMZ rule 1 state established
 ```
 
 
