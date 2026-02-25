@@ -137,7 +137,7 @@ This step is the creation a firewall from LAN to WAN. This firewall will only ha
 ```
 set firewall ipv4 name LAN-to-WAN default-action drop
 set firewall ipv4 name LAN-to-WAN default-log
-set zone-policy zone WAN from LAN firewall ipv4 name LAN-to-WAN
+set zone WAN from LAN firewall ipv4 name LAN-to-WAN
 set firewall ipv4 name LAN-to-WAN rule 1 action accept
 ```
 
