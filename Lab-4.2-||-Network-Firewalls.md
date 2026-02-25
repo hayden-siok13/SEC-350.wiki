@@ -132,6 +132,14 @@ set firewall ipv4 name LAN-to-DMZ rule 1 action accept
 set firewall ipv4 name LAN-to-DMZ rule 1 state established
 ```
 
+### Step 6: Configure LAN-to-WAN Firewall
+This step is the creation a firewall from LAN to WAN. This firewall will only have one rule allowing LAN clients to initiate WAN connections. This firewall can be created with the following commands:
+```
+set firewall ipv4 name LAN-to-WAN default-action drop
+set firewall ipv4 name LAN-to-WAN default-log
+set zone-policy zone WAN from LAN firewall ipv4 name LAN-to-WAN
+set firewall ipv4 name LAN-to-WAN rule 1 action accept
+```
 
 
 
