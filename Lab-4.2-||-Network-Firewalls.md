@@ -109,8 +109,8 @@ set firewall ipv4 name LAN-to-DMZ default-action drop
 set firewall ipv4 name LAN-to-DMZ default-log
 set firewall ipv4 name DMZ-to-LAN default-action drop
 set firewall ipv4 name DMZ-to-LAN default-log
-set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
-set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
+set firewall zone DMZ from LAN firewall name LAN-to-DMZ
+set firewall zone LAN from DMZ firewall name DMZ-to-LAN
 commit
 save
 ```
@@ -137,11 +137,21 @@ This step is the creation a firewall from LAN to WAN. This firewall will only ha
 ```
 set firewall ipv4 name LAN-to-WAN default-action drop
 set firewall ipv4 name LAN-to-WAN default-log
-set zone WAN from LAN firewall ipv4 name LAN-to-WAN
+set firewall zone WAN from LAN firewall name LAN-to-WAN
 set firewall ipv4 name LAN-to-WAN rule 1 action accept
 ```
 
-
+### Step 7: Configure WAN-to-LAN Firewall
+Now a firewall must be created for WAN-to-LAN. This can be done using the following commands:
+```
+set firewall ipv4 name WAN-to-LAN default-action drop
+set firewall ipv4 name WAN-to-LAN default-log
+set firewall zone LAN from WAN firewall name WAN-to-LAN
+set firewall ipv4 name WAN-to-LAN rule 1 description "allow connections back out"
+set firewall ipv4 name WAN-to-LAN rule 1 action accept
+set firewall ipv4 name WAN-to-LAN rule 1 state related enable
+set firewall ipv4 name WAN-to-LAN rule 1 state established
+```
 
 
 ## Fw-mgmt Configurations
