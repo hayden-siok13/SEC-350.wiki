@@ -81,7 +81,45 @@ commit
 save
 ```
 
+### Step 4: DMZ and LAN Traffic Firewalls
+Continuing our firewalling, next we are going to create default firewalls for LAN and DMZ and link them to zone policies. This can be done by using the following commands.
+- Firewalls for LAN and DMZ:
+```
+set firewall ipv4 name LAN-to-DMZ default-action drop
+set firewall ipv4 name DMZ-to-LAN default-action drop
+set firewall ipv4 name LAN-to-DMZ default-log
+set firewall ipv4 name DMZ-to-LAN default-log
+commit
+save
+```
+- Assigning Firewalls to Zones
+```
+set firewall zone LAN from DMZ firewall name DMZ-to-LAN
+set firewall zone DMZ from LAN firewall name LAN-to-DMZ
+commit
+save
+```
+
 ### Step 5: Wazuh
+To allow the Wazuh agent on web01 to send logs and reports back to the Wazuh server DMZ to LAN and LAN to DMZ firewalls need to be configured. This can be done with the following steps:
+
+- Create the Firewalls & Link to Zone Policies:
+```
+set firewall name LAN-to-DMZ default-action drop
+set firewall name LAN-to-DMZ default-log
+set firewall name DMZ-to-LAN default-action drop
+set firewall name DMZ-to-LAN default-log
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
+commit
+save
+```
+
+- Creating Firewall Rules to Allow 1514,1515 TCP through the DMZ-to-LAN firewall. Rules also need to be made to allow established connections back through. This can be done using the following:
+```
+
+
+
 
 
 
