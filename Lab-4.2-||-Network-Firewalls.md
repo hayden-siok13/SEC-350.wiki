@@ -81,6 +81,44 @@ commit
 save
 ```
 
+## Fw-mgmt Configurations
+
+### The First Step
+The first thing that needs to be done on fw-mgmt is to create and link firewall zones to interfaces. This can be done using the following set of commands:
+```
+set firewall zone LAN
+set firewall zone MGMT
+set firewall zone LAN member interface eth0
+set firewall zone MGMT member interface eth1
+commit
+save
+```
+
+### The Second Step
+The next step is to create default drop rules and Log rules across fw-mgmt. To do this we will create LAN to MGMT and MGMT to LAN firewalls. These will be locked down with a default lock directive, and will log violations of the firewall rules. 
+
+- Firewalls for LAN and MGMT:
+```
+set firewall ipv4 name LAN-to-MGMT default-action drop
+set firewall ipv4 name MGMT-to-LAN default-action drop
+set firewall ipv4 name LAN-to-MGMT default-log
+set firewall ipv4 name MGMT-to-LAN default-log
+commit
+save
+```
+
+- Assign Firewalls to Zones
+```
+set firewall zone LAN from MGMT firewall name MGMT-to-LAN
+set firewall zone MGMT from LAN firewall name LAN-to-MGMT
+commit
+save
+```
+
+
+
+
+
 ### Step 5: Wazuh
 
 
