@@ -137,11 +137,28 @@ set firewall ipv4 name WAN-to-LAN rule 1 state established
 
 ### Step 8: Configure LAN-to-DMZ Firewall
 Now configuration need to be made to allow systems on the LAN to be able to reach the web server on DMZ. Firewall configurations will need to be made to allow this connection, and another firewall ruleset will need to be created to allow mgmt01 on LAN to be able to ssh into any system on DMZ. These firewalls and rules can be created using the following commands:
+
+- To Allow Connection to the Web01 Server:
 ```
-set firewall ipv4 name LAN-to-DMZ rule 10 description "Web01 Connection"
+set firewall ipv4 name LAN-to-DMZ rule 10 description "Allow 80/tcp from LAN to Web01"
 set firewall ipv4 name LAN-to-DMZ rule 10 action accept
 set firewall ipv4 name LAN-to-DMZ rule 10 destination address 172.16.50.3
-set firewall ipv4 name LAN-to-DMZ rule 10 destination port 
+set firewall ipv4 name LAN-to-DMZ rule 10 destination port 80
+set firewall ipv4 name LAN-to-DMZ rule 10 protocol tcp
+commit
+save
+```
+
+- To Allow SSH:
+```
+set firewall ipv4 name LAN-to-DMZ rule 20 description "Allow 22/tcp from mgmt01 to DMZ"
+set firewall ipv4 name LAN-to-DMZ rule 20 action accept
+set firewall ipv4 name LAN-to-DMZ rule 20 source address 172.16.150.10
+set firewall ipv4 name LAN-to-DMZ rule 20 destination address 172.16.50.0/29
+set firewall ipv4 name LAN-to-DMZ rule 20 destination port 22
+set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp
+```
+
 
 ## Fw-mgmt Configurations
 
