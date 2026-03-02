@@ -204,7 +204,27 @@ The LAN-to-MGMT firewall needs to allow:
 - 22/tcp from mgmt01 on LAN to wazu
 - established traffic back through the related firewall
 
-The firewall requirements listed above can be configured by
+The firewall requirements listed above can be configured using the following commands:
+```
+set firewall ipv4 name LAN-to-MGMT rule 10 description "agent to wazuh server"
+set firewall ipv4 name LAN-to-MGMT rule 10 action accept
+set firewall ipv4 name LAN-to-MGMT rule 10 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 10 destination port 1514,1515
+set firewall ipv4 name LAN-to-MGMT rule 10 protocol TCP
+
+set firewall ipv4 name LAN-to-MGMT rule 20 description "MGMT to WAZUH ports 443 and 22"
+set firewall ipv4 name LAN-to-MGMT rule 20 action accept
+set firewall ipv4 name LAN-to-MGMT rule 20 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443,22
+set firewall ipv4 name LAN-to-MGMT rule 20 protocol TCP
+set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10
+
+set firewall ipv4 name LAN-to-MGMT rule 1 description "allow connections back out"
+set firewall ipv4 name LAN-to-MGMT rule 1 action accept
+set firewall ipv4 name LAN-to-MGMT rule 1 state established
+```
+
+
 
 ### MGMT-to-LAN
 The MGMT-to-LAN firewall needs to allow:
@@ -212,5 +232,18 @@ The MGMT-to-LAN firewall needs to allow:
 - MGMT to initiate any connection to the DMZ
 - established traffic back again
 
+The firewall requirements listed above can be configured using the following commands:
+```
+set firewall ipv4 name MGMT-to-LAN rule 10 description "MGMT to LAN"
+set firewall ipv4 name MGMT-to-LAN rule 10 action accept
+set firewall ipv4 name MGMT-to-LAN rule 10 destination address 172.16.150.0/24
 
+set firewall ipv4 name MGMT-to-LAN rule 20 description "MGMT to DMZ"
+set firewall ipv4 name MGMT-to-LAN rule 20 action accept
+set firewall ipv4 name MGMT-to-LAN rule destination address 172.16.50.0/29
+
+set firewall ipv4 name MGMT-to-LAN rule 1 description "allow connections back out"
+set firewall ipv4 name MGMT-to-LAN rule 1 action accept
+set firewall ipv4 name MGMT-to-LAN rule state established
+```
 
