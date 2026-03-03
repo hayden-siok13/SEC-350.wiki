@@ -27,6 +27,15 @@ commit
 save
 ```
 
+Once the install is finished the temporary rule 999 can be deleted using the following commands:
+```
+configure
+delete firewall ipv4 name DMZ-to-WAN rule 999
+commit
+save
+```
+
+
 ## Adding mod_security, the core rule set and php to web01
 The following command will install mod_security, the core ruleset associated with this layer 7 firewall and the php necessary to make a webshell work. 
 
