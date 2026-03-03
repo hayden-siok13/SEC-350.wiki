@@ -44,3 +44,5 @@ sudo dnf install mod_security mod_security_crs php php-common php-opcache php-cl
 ```
 
 Once the installation has worked, make sure to delete, disable or discard rule 999 if you created one. Make sure to commit so that we are locked down once again. 
+
+## Testing ModSecurity
