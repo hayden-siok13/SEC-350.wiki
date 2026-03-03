@@ -1,1 +1,12 @@
 # Overview
+This lab is going to cover the configuration of a Jump box and go over making networks using NAT destination rules. Rw01 has a bit too much information about our internal DMZ network. Specifically, rw01 knows the internal routing of our DMZ and used this information to create a static route from SEC305-WAN to the DMZ. A better alternative is to mask the presence of the DMZ altogether with NAT destination rules. 
+
+## Removing the Static Route from Rw01 
+To remove the static route from rw01 the following command can be used:
+``` sudo ip route del IPADDRESS ```
+
+## Port Forwarding
+We've worked with NAT source rules when dealing with traffic from inside the network going out to the WAN. Now we are going to add a NAT destination rule (a.k.a. port forwarding) so that any port 80 traffic coming to our firewall's WAN/eth0 interface will be forwarded on to web01.
+- The destination port refers to the port recieved by eth0 on fw1
+- The inbound interface in eth0/WAN
+- The address recieved is "translated" and forwarded to web01 port 80
