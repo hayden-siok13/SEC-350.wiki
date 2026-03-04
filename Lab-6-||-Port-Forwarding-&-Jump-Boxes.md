@@ -24,3 +24,10 @@ commit
 save
 ```
 
+## The Jump Box
+A jump box is a system normally exposing SSH, RDP or a VPN port to a less secure network. It is typically located within a DMZ and is used as an initial access point for remote administration. Once authenticated to the Jump Box, you can leverage its position in the network to pivot to internal systems (so can an attacker). It is regularly used in industry when someone needs network access. The Jump Box needs to be resistant to Bruteforce password attacks and be watched like a hawk. Its access to internal networks should be restricted to what it needs and no more. We are going to deploy one of these to the DMZ for our external web admin to use when administering the web server. Jump needs to be configured with the following characteristics:
+- Network: DMZ Network
+- IP Address
+- Hostname
+- Create a named sudo'er account
+
