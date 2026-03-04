@@ -10,3 +10,17 @@ We've worked with NAT source rules when dealing with traffic from inside the net
 - The destination port refers to the port recieved by eth0 on fw1
 - The inbound interface in eth0/WAN
 - The address recieved is "translated" and forwarded to web01 port 80
+
+The nat rule can be created using the following commands:
+```
+configure
+set nat destination rule 10 description 'HTTP -> Web01'
+set nat destination rule 10 inbound-interface name eth0
+set nat destination rule 10 destination port 80
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 translation address IPADDRESS
+set nat destination rule 10 translation port 80
+commit
+save
+```
+
