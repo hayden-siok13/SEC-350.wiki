@@ -31,3 +31,10 @@ A jump box is a system normally exposing SSH, RDP or a VPN port to a less secure
 - Hostname
 - Create a named sudo'er account
 
+
+## Firewalls and SSH
+1. Adjust the firewall rules from LAN-to-DMZ such that mgmt01 can ssh into any server on the DMZ.
+2. Make sure that fw01 is only listening for SSH on the LAN interface and not on all interfaces. 
+
+## Key Generation on Rw01
+On Rw01 a dedicated keypair needs to be created to be used for ssh access to jump. When creating the keypair make sure to name it something different than the default and add a comment indicating its purpose. Add a passphrase when prompted. 
