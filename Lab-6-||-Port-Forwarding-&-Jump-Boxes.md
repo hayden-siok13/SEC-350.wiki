@@ -49,28 +49,6 @@ save
 
 
 ## Key Generation on Rw01
-On Rw01 a dedicated keypair needs to be created to be used for ssh access to jump. When creating the keypair make sure to name it something different than the default and add a comment indicating its purpose. Add a passphrase when prompted. A Key can be generated using the following commands.
-
-
-
-## Firewalls and SSH
-Now we must adjust the firewall rules from LAN-to-DMZ such that mgmt01 can ssh into any server on the DMZ. As well as making sure that fw01 is only listening for SSH on the LAN interface and not all interfaces. I did this by running the following commands:
+On Rw01 a dedicated keypair needs to be created to be used for ssh access to jump. When creating the keypair make sure to name it something different than the default and add a comment indicating its purpose. Add a passphrase when prompted. To generate a public key use the following commands:
 ```
-set service ssh listen-address 172.16.150.2
-del service ssh listen-address 0.0.0.0
-set nat destination rule 20 description WAN -> JUMP
-set nat destination rule 20 destination port 22
-set nat destination rule 20 protocol tcp
-set nat destination rule 20 translation address 172.16.50.4
-set nat destination rule 20 translation port 22
-```
-
-```
-set firewall ipv4 name WAN-to-DMZ rule 20 description "SSH from WAN-to-DMZ"
-set firewall ipv4 name WAN-to-DMZ rule 20 action accept
-set firewall ipv4 name WAN-to-DMZ rule 20 destination address 172.16.50.4
-set firewall ipv4 name WAN-to-DMZ rule 20 destination port 22
-set firewall ipv4 name WAN-to-DMZ rule 20 protocol tcp
-```
-
 
