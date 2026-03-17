@@ -53,7 +53,7 @@ set nat destination rule 20 description WAN -> JUMP
 set nat destination rule 20 inbound-interface eth0
 set nat destination rule 20 destination port 22
 set nat destination rule 20 protocol tcp
-set nat destination rule 20 translation address 172.16.50.4
+set nat destination rule 20 translation address 172.16.50.5
 set nat destination rule 20 translation port 22
 set nat destination rule 20 source address 10.0.17.28
 set firewall ipv4 name WAN-to-DMZ rule 20 description 'SHH from WAN-to-DMZ'
