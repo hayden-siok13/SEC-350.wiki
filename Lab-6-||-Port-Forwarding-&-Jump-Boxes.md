@@ -65,6 +65,8 @@ set firewall ipv4 name WAN-to-DMZ rule 20 protocol tcp
 
 
 ## Key Generation on Rw01
-On Rw01 a dedicated keypair needs to be created to be used for ssh access to jump. When creating the keypair make sure to name it something different than the default and add a comment indicating its purpose. Add a passphrase when prompted. To generate a public key use the following commands:
+On Rw01 a dedicated keypair needs to be created to be used for ssh access to jump. When creating the keypair make sure to name it something different than the default and add a comment indicating its purpose. Add a passphrase when prompted. To generate a public key use the following command:
 ```
-
+sudo ssh-keygen -t ed25519 -f /home/hayden/keys/jump-hayden -C "Key pair for Jump Box SSH"
+```
+ 
