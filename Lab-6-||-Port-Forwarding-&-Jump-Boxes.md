@@ -46,6 +46,20 @@ save
 ```
 
 2. Make sure that fw01 is only listening for SSH on the LAN interface and not on all interfaces. 
+```
+set service ssh listen-address 172.16.150.2
+del service ssh listen-address 0.0.0.0
+set nat destination rule 20 description WAN -> JUMP
+set nat destination rule 20 destination port 22
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 translation address 172.16.50.4
+set nat destination rule 20 translation port 22
+set firewall ipv4 name WAN-to-DMZ rule 20 description 'SHH from WAN-to-DMZ'
+set firewall ipv4 name WAN-to-DMZ rule 20 action accept
+set firewall ipv4 name WAN-to-DMZ rule 20 destination address 172.16.50.4
+set firewall ipv4 name WAN-to-DMZ rule 20 destination port 22
+set firewall ipv4 name WAN-to-DMZ rule 20 protocol tcp
+```
 
 
 ## Key Generation on Rw01
