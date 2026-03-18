@@ -16,7 +16,27 @@
 <img width="485" height="68" alt="image" src="https://github.com/user-attachments/assets/a59b91ef-0ba9-4846-9bf6-c49014f592ca" />
 
 ## Deliverable 2: Setting Up a Nginx Web Server on Linux
-The following steps will cover setting up and configuring a Nginx web server on a Linux system. 
+The following steps will cover setting up and configuring a Nginx web server on a Linux system. The first thing that needs to be done is an update to make sure all of the most recent packages are available. Once that is done then install nginx.
+
+```
+sudo apt update
+sudo apt install nginx
+```
+
+After installing the service needs to be started and enabled to start on boot. This is done with the following:
+
+```
+sudo systemctl start nginx
+sudo systemctl enable nginx
+sudo systemctl status nginx #to check if it started properly
+```
+
+Once it is installed and running the firewall rules on the system need to be changed to allow HTTP and HTTPS traffic. This can be done using the following commands:
+
+```
+sudo ufw app list #to check the firewall profiles
+sudo ufw allow 'Nginx Full' #allows both HTTP and HTTPS traffic
+sudo ufw status #to check the firewall status
 
 
 
