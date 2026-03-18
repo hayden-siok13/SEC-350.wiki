@@ -100,7 +100,22 @@ sudo systemctl reload nginx
 
 ## Deliverable 3: Creating key pair using PowerShell/Sharing key with Linux system
 
+### Creating SHH Key pair
+
 To create a ssh key pair in Powershell use the following command:
 
+``` powershell
+ssh-keygen -t ed25519 -C "Comment" 
+```
+
+- You will then be prompted to choose a save location press enter to accept the default
+- You will then be prompted to set a passphrase, press enter for no passphrase. 
+
+### Sharing Key to Linux System
+
+To share the public key with a linux system use the following command:
+
+``` powershell
+ssh-copy-id user@linux-host
 ```
 
