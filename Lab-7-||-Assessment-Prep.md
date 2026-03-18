@@ -37,7 +37,70 @@ Once it is installed and running the firewall rules on the system need to be cha
 sudo ufw app list #to check the firewall profiles
 sudo ufw allow 'Nginx Full' #allows both HTTP and HTTPS traffic
 sudo ufw status #to check the firewall status
+```
+
+To create your own site with nginx the following needs to be done:
+
+1. Create the websites root directory
+
+``` sudo mkdir -p /var/www/mysite/html ```
+
+2. Set the correct permissions
+
+```
+sudo chown -R $user:$user /var/www/mysite/html
+sudo chomd -R 755 /var/www/mysite
+```
+
+3. Create the Site
+
+``` nano /var/www/mysite/html/index.html ```
+
+4. Create a Nginx server block
+
+```
+sudo nano /etc/nginx/sites-available/mysite
+```
+
+File should be configured along the lines of:
+
+```
+server {
+   listen 80;
+   server_name domain_name_or_ip_address;
+   
+   root /var/www/mysite/html;
+   index index.html;
+
+   location / {
+       try_files $uri $uri/ =404;
+   }
+}
+```
+
+5. Enable the site by symlinking it 
+
+```
+sudo ln -s /etc/nginx/sites-available/mysite /etc/nginx/sites-enabled/
+```
+
+6. Test your configuration for errors
+
+```
+sudo nginx -t
+```
+
+7. Reload Nginx
+
+```
+sudo systemctl reload nginx
+```
 
 
 
 ## Deliverable 3: Creating key pair using PowerShell/Sharing key with Linux system
+
+To create a ssh key pair in Powershell use the following command:
+
+```
+
