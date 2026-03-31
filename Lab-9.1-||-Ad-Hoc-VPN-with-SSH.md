@@ -70,4 +70,33 @@ Get-LocalUser -Name "username"
 Get-LocalGroupMember -Group "Administrators"
 ```
 
+### Creating Firewall Rules for RDP
+On edge01: DMZ -> LAN
 
+```
+set firewall ipv4 name DMZ-to-LAN rule 20 description 'Allow RDP from Jump to mgmt02'
+set firewall ipv4 name DMZ-to-LAN rule 20 action accept
+set firewall ipv4 name DMZ-to-LAN rule 20 protocol tcp
+set firewall ipv4 name DMZ-to-LAN rule 20 source address <jump_ip>
+set firewall ipv4 name DMZ-to-LAN rule 20 destination address <mgmt02_ip>
+set firewall ipv4 name DMZ-to-LAN rule 20 destination port 3389
+```
+
+On fw-mgmt: LAN -> MGMT
+
+```
+set firewall ipv4 name LAN-to-MGMT rule 30 description 'Allow RDP from jump to mgmt02'
+set firewall ipv4 name LAN-to-MGMT rule 30 action accept
+set firewall ipv4 name LAN-to-MGMT rule 30 protocol tcp
+set firewall ipv4 name LAN-to-MGMT rule 30 source address <jump_ip>
+set firewall ipv4 name LAN-to-MGMT rule 30 destination address <mgmt02_ip>
+set firewall ipv4 name LAN-to-MGMT rule 30 destination port 3389
+```
+
+### Invoking a SSH connection that RDP connections in the tunnel are redirected
+The command that I used in PowerShell to invoke the the ssh connection to jump such that the RDP connection would be tunneled to mgmt02 was as follows.
+
+```powershell
+
+ssh -N -L 127.0.0.1:3390:172.16.200.11:3389 -i C:\Users\hayden-adm\.ssh\id_ed25519 hayden-jump@10.0.17.128
+```
