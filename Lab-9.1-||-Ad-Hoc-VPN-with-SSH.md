@@ -52,4 +52,22 @@ A named local administrator account can be created through PowerShell using the 
 
 ```powershell
 
+# Create the user
+New-LocalUser -Name "username" -Password (ConvertTo-SecureString "password" -AsPlainText -Force) -FullName "user's name" -Description "account description eg. Local Admin Account"
+
+# Add to the Local Administrators Group
+Add-LocalGroupMember -Group "Administrators" -Member "username"
+```
+
+To verify that the user was created and added to the correct group use the following.
+
+```powershell
+
+#Confirm user exists
+Get-LocalUser -Name "username"
+
+# Confirm they're in the Administrators group
+Get-LocalGroupMember -Group "Administrators"
+```
+
 
