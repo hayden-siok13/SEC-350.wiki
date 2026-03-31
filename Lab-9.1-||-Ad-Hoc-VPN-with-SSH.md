@@ -100,3 +100,5 @@ The command that I used in PowerShell to invoke the the ssh connection to jump s
 
 ssh -N -L 127.0.0.1:3390:172.16.200.11:3389 -i C:\Users\hayden-adm\.ssh\id_ed25519 hayden-jump@10.0.17.128
 ```
+
+After running that command and entering the passphrase. I opened Remote Desktop and for the computer name I entered localhost:3390. This then prompted me for login credentials and I logged in with mgmt02's login credentials. After doing so the Remote Desktop Connection was established and I was successfully into mgmt02 through an ssh tunnel. 
