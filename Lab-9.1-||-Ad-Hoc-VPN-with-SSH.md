@@ -27,3 +27,29 @@ Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp -Name "UserAuthentication" -Value 1
 ```
 
+By default, only administrators can connect through RDP. If other users need to be able to connect they can be added using the following.
+
+```powershell
+
+Add-LocalGroupMember -Group "Remote Desktop Users" -Member "username"
+```
+
+The default port used for RDP is 3389. If the port needs to be changed  the following can be used to change it.
+
+```powershell
+
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name "PortNumber" -Value <port>
+
+# Update firewall rule to match
+New-NetFirewallRule -DisplayName "Custom RDP Port" -Direction Inbound -Protocol TCP -LocalPort <port> -Action Allow
+
+# Then restart the Remote Desktop service
+Restart-Service -Name "TermService" -Force
+```
+
+### Created a Named Local Administrator Account
+A named local administrator account can be created through PowerShell using the following commands.
+
+```powershell
+
+
