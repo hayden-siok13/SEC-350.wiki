@@ -60,7 +60,7 @@ set firewall ipv4 name LAN-to-MGMT rule 40 protocol tcp_udp
 set firewall ipv4 name LAN-to-MGMT rule 50 description "Kerberos"
 set firewall ipv4 name LAN-to-MGMT rule 50 action accept
 set firewall ipv4 name LAN-to-MGMT rule 50 destination group port-group AD-KERBEROS
-set firewall ipv4 name LAN-to-MGMT rule 50 protocol tcp
+set firewall ipv4 name LAN-to-MGMT rule 50 protocol tcp_udp
 
 # LDAP
 set firewall ipv4 name LAN-to-MGMT rule 60 description "LDAP"
