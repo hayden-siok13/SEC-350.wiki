@@ -92,5 +92,7 @@ set firewall ipv4 name LAN-to-MGMT rule 90 protocol udp
 ## Domain Joining Wks01
 After the firewall has been configured and AD/DNS are running on mgmt02 Wks01 needs to be joined to the domain. 
 
-
+``` powershell
+Add-Computer -DomainName "siok.local" -Credential (Get-Credential) -Restart
+```
 
