@@ -51,40 +51,42 @@ Once the port groups are creating it is now time to create the firewall rules. T
 
 ```
 # DNS
+set firewall ipv4 name LAN-to-MGMT rule 40 description "DNS"
 set firewall ipv4 name LAN-to-MGMT rule 40 action accept
 set firewall ipv4 name LAN-to-MGMT rule 40 destination group port-group AD-DNS
 set firewall ipv4 name LAN-to-MGMT rule 40 protocol tcp_udp
-set firewall ipv4 name LAN-to-MGMT rule 40 description "DNS"
 
 # Kerberos
+set firewall ipv4 name LAN-to-MGMT rule 50 description "Kerberos"
 set firewall ipv4 name LAN-to-MGMT rule 50 action accept
 set firewall ipv4 name LAN-to-MGMT rule 50 destination group port-group AD-KERBEROS
 set firewall ipv4 name LAN-to-MGMT rule 50 protocol tcp
-set firewall ipv4 name LAN-to-MGMT rule 50 description "Kerberos"
 
 # LDAP
+set firewall ipv4 name LAN-to-MGMT rule 60 description "LDAP"
 set firewall ipv4 name LAN-to-MGMT rule 60 action accept
 set firewall ipv4 name LAN-to-MGMT rule 60 destination group port-group AD-LDAP
 set firewall ipv4 name LAN-to-MGMT rule 60 protocol tcp
-set firewall ipv4 name LAN-to-MGMT rule 60 description "LDAP"
 
 # SMB and RPC
+set firewall ipv4 name LAN-to-MGMT rule 70 description "SMB and RPC"
 set firewall ipv4 name LAN-to-MGMT rule 70 action accept
 set firewall ipv4 name LAN-to-MGMT rule 70 destination group port-group AD-SMB-RPC
 set firewall ipv4 name LAN-to-MGMT rule 70 protocol tcp
-set firewall ipv4 name LAN-to-MGMT rule 70 description "SMB and RPC"
 
 # Dynamic RPC high ports
+set firewall ipv4 name LAN-to-MGMT rule 80 description "Dynamic RPC high ports"
 set firewall ipv4 name LAN-to-MGMT rule 80 action accept
 set firewall ipv4 name LAN-to-MGMT rule 80 destination group port-group AD-DYNAMIC-RPC
 set firewall ipv4 name LAN-to-MGMT rule 80 protocol tcp
-set firewall ipv4 name LAN-to-MGMT rule 80 description "Dynamic RPC high ports"
+
 
 # NTP
+set firewall ipv4 name LAN-to-MGMT rule 90 description "NTP"
 set firewall ipv4 name LAN-to-MGMT rule 90 action accept
 set firewall ipv4 name LAN-to-MGMT rule 90 destination group port-group AD-NTP
 set firewall ipv4 name LAN-to-MGMT rule 90 protocol udp
-set firewall ipv4 name LAN-to-MGMT rule 90 description "NTP"
+
 ```
 
 ## Domain Joining Wks01
