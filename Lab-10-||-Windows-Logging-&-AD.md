@@ -3,7 +3,7 @@ The first goal of this lab is to set up AD on our windows system in the MGMT net
 
 
 ## Setting up AD
-
+On mgmt02 AD and DNS need to be installed and configured through Server Manager. 
 
 
 
@@ -87,7 +87,8 @@ set firewall ipv4 name LAN-to-MGMT rule 90 protocol udp
 set firewall ipv4 name LAN-to-MGMT rule 90 description "NTP"
 ```
 
-
+## Domain Joining Wks01
+After the firewall has been configured and AD/DNS are running on mgmt02 Wks01 needs to be joined to the domain. 
 
 
 
