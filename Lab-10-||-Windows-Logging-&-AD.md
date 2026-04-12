@@ -18,3 +18,76 @@ Ports needed for AD:
 - Kerberos Password Change 464 TCP/UDP
 - Dynamic RPC Ports 49152-65535 TCP
 
+### Creating Port Groups
+Since there are a lot of ports that need to be opened for AD and DNS to work properly it is easier to first create port groups to use in the firewall rules. Port groups will save on the number of individual firewall rules that need to be made. The following commands will cover creating port groups. 
+
+```
+# DNS
+set firewall group port-group AD-DNS port 53
+
+# Kerberos
+set firewall group port-group AD-KERBEROS port 88
+set firewall group port-group AD-KERBEROS port 464
+
+# LDAP
+set firewall group port-group AD-LDAP port 389
+set firewall group port-group AD-LDAP port 636
+set firewall group port-group AD-LDAP port 3268
+set firewall group port-group AD-LDAP port 3269
+
+# SMB and RPC
+set firewall group port-group AD-SMB-RPC port 135
+set firewall group port-group AD-SMB-RPC port 445
+
+# Dynamic RPC
+set firewall group group-port AD-DYNAMIC-RPC port 49152-65535
+
+# NTP
+set firewall group port-group AD-NTP port 123
+```
+
+### Creating Firewall Rules
+Once the port groups are creating it is now time to create the firewall rules. The commands below show how to create the firewall rules necessary for AD and DNS traffic. These commands use the port groups. 
+
+```
+# DNS
+set firewall ipv4 name LAN-to-MGMT rule 40 action accept
+set firewall ipv4 name LAN-to-MGMT rule 40 destination group port-group AD-DNS
+set firewall ipv4 name LAN-to-MGMT rule 40 protocol tcp_udp
+set firewall ipv4 name LAN-to-MGMT rule 40 description "DNS"
+
+# Kerberos
+set firewall ipv4 name LAN-to-MGMT rule 50 action accept
+set firewall ipv4 name LAN-to-MGMT rule 50 destination group port-group AD-KERBEROS
+set firewall ipv4 name LAN-to-MGMT rule 50 protocol tcp
+set firewall ipv4 name LAN-to-MGMT rule 50 description "Kerberos"
+
+# LDAP
+set firewall ipv4 name LAN-to-MGMT rule 60 action accept
+set firewall ipv4 name LAN-to-MGMT rule 60 destination group port-group AD-LDAP
+set firewall ipv4 name LAN-to-MGMT rule 60 protocol tcp
+set firewall ipv4 name LAN-to-MGMT rule 60 description "LDAP"
+
+# SMB and RPC
+set firewall ipv4 name LAN-to-MGMT rule 70 action accept
+set firewall ipv4 name LAN-to-MGMT rule 70 destination group port-group AD-SMB-RPC
+set firewall ipv4 name LAN-to-MGMT rule 70 protocol tcp
+set firewall ipv4 name LAN-to-MGMT rule 70 description "SMB and RPC"
+
+# Dynamic RPC high ports
+set firewall ipv4 name LAN-to-MGMT rule 80 action accept
+set firewall ipv4 name LAN-to-MGMT rule 80 destination group port-group AD-DYNAMIC-RPC
+set firewall ipv4 name LAN-to-MGMT rule 80 protocol tcp
+set firewall ipv4 name LAN-to-MGMT rule 80 description "Dynamic RPC high ports"
+
+# NTP
+set firewall ipv4 name LAN-to-MGMT rule 90 action accept
+set firewall ipv4 name LAN-to-MGMT rule 90 destination group port-group AD-NTP
+set firewall ipv4 name LAN-to-MGMT rule 90 protocol udp
+set firewall ipv4 name LAN-to-MGMT rule 90 description "NTP"
+```
+
+
+
+
+
