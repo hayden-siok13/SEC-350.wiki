@@ -66,7 +66,7 @@ set firewall ipv4 name LAN-to-MGMT rule 50 protocol tcp_udp
 set firewall ipv4 name LAN-to-MGMT rule 60 description "LDAP"
 set firewall ipv4 name LAN-to-MGMT rule 60 action accept
 set firewall ipv4 name LAN-to-MGMT rule 60 destination group port-group AD-LDAP
-set firewall ipv4 name LAN-to-MGMT rule 60 protocol tcp
+set firewall ipv4 name LAN-to-MGMT rule 60 protocol tcp_udp
 
 # SMB and RPC
 set firewall ipv4 name LAN-to-MGMT rule 70 description "SMB and RPC"
